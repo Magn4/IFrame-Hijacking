@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>First HTML Page</title>
+</head>
+<body>  
+    <iframe id="something" src="https://example.com" width="600" height="400"></iframe>
+    <script>
+        const iframe = document.getElementById("something");
+        window.addEventListener("message", (event) => {
+            if (event.source !== iframe.contentWindow) return;
+            window.location = event.data;
+        });
+    </script>
+</body>
+</html>
